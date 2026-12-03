@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Validar código</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e4ad49, #f4e6ca, #d99b36);
+    font-family: Arial, sans-serif;
+}
+
+.contenedor {
+    width: 94%;
+    min-height: 510px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 45px;
+    gap: 40px;
+}
+
+.imagen {
+    width: 35%;
+    height: 415px;
+    background: #30418b;
+    overflow: hidden;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 45px;
+}
+
+.casillas {
+    display: flex;
+    gap: 35px;
+}
+
+.casillas input {
+    width: 64px;
+    height: 64px;
+    border: 5px solid #555;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    outline: none;
+}
+
+.casillas input:focus {
+    border-color: #30418b;
+}
+
+/* Imagen roja que funciona como botón */
+
+.boton-imagen {
+    width: 115px;
+    height: 123px;
+    background: #a00000;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.boton-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.boton-imagen:hover {
+    opacity: 0.85;
+}
+
+.boton-imagen:active {
+    transform: scale(0.96);
+}
+
+#mensaje {
+    margin: -25px 0 0;
+    font-size: 15px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .contenedor {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .imagen {
+        width: 80%;
+        height: 230px;
+    }
+
+    .casillas {
+        gap: 10px;
+    }
+
+    .casillas input {
+        width: 48px;
+        height: 52px;
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- Imagen principal -->
+    <div class="imagen">
+        <img src="imagen.jpg" alt="Imagen principal">
+    </div>
+
+    <!-- Formulario -->
+    <div class="formulario">
+
+        <div class="casillas">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+        </div>
+
+        <!-- Imagen roja para validar -->
+        <button type="button"
+                class="boton-imagen"
+                id="validar"
+                aria-label="Validar código">
+
+            <img src="boton-rojo.jpg" alt="">
+
+        </button>
+
+        <p id="mensaje"></p>
+
+    </div>
+
+</div>
+
+<script>
+</script>
+
+</body>
+</html>
