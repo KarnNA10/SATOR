@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- <script type="text/javascript" src="database1.js"></script>  -->
+<link rel="stylesheet" type="text/css" href="css1.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TENET</title>
+
+<style>
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- Imagen principal -->
+    <div class="imagen">
+        <img src="imagen.jpg" alt="Imagen principal">
+    </div>
+
+    <!-- Formulario -->
+    <div class="formulario">
+        <form id="codeForm" autocomplete="off" class="casillas">
+            <input id="code" name="code" maxlength="5" placeholder="☐ ☐ ☐ ☐ ☐" required>
+            <span id="msg" aria-live="polite"></span>
+
+            <!-- Imagen que funciona como botón -->
+            <button type="button" id="validateBtn" aria-label="Validar código" class="boton-imagen">
+                <img src="cerradura.png" alt="Validar">
+            </button>
+        </form>
+        <!-- <div class="casillas">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+            <input type="text" maxlength="1" class="codigo">
+        </div> -->
+
+        <!-- Imagen roja para validar -->
+        <!-- <button type="button"
+                class="boton-imagen"
+                id="validar">
+            <img src="boton-rojo.jpg" alt="Validar">
+        </button> -->
+
+        <!-- <p id="mensaje"></p> -->
+
+    </div>
+
+</div>
+
+<script>
+    /* ---------- 1. Códigos válidos ---------- */
+const CODIGOS_VALIDOS = [
+  '12345'
+];
+var pagina = "pagina4.html";
+
+var snd = new Audio("lock.m4a");
+
+/* ---------- 2. Función de validación ---------- */
+function validar() {
+  const input = document.getElementById('code');
+  const msg   = document.getElementById('msg');
+  const valor = input.value.trim().toUpperCase();
+
+  // 2.1 Longitud exacta de 5
+  if (valor.length !== 5) {
+    msg.textContent = 'El código debe tener exactamente 5 caracteres.';
+    msg.className = 'error';
+    return;
+  }
+
+  // 2.2 Solo letras y números
+  if (!/^[A-Z0-9]{5}$/.test(valor)) {
+    msg.textContent = 'Solo se permiten letras y/o números.';
+    msg.className = 'error';
+    return;
+  }
+
+  // 2.3 ¿Está en la lista?
+  if (CODIGOS_VALIDOS.includes(valor)) {
+    // msg.textContent = '✅ Código correcto! Redirigiendo…';
+    snd.play();
+    msg.className = 'success';
+
+    // ⬅️ NUEVO: redirige a bienvenido.html
+    //    Usa una pequeña espera (opcional) para que se vea el mensaje.
+    setTimeout(() => {
+      window.location.href = pagina;   // ruta relativa al mismo directorio
+    }, 800);
+
+  } else {
+    msg.textContent = '❌ Código inválido.';
+    msg.className = 'error';
+  }
+}
+
+/* ---------- 3. Eventos ---------- */
+document.getElementById('validateBtn').addEventListener('click', validar);
+document.getElementById('code').addEventListener('keypress', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    validar();
+  }
+});
+</script>
+
+</body>
+</html>

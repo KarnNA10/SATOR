@@ -1,6 +1,37 @@
 <!DOCTYPE html>
-<html>
-    <body>
-        CTM
-    </body>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Validar código de 5 caracteres</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:2rem;}
+  label{display:block;margin-bottom:.4rem;}
+  input{font-size:1rem;padding:.4rem;width:200px;}
+  button{background:none;border:none;padding:0;cursor:pointer;}
+  button img{width:120px;height:auto;}
+  #msg{font-size:.9rem;margin-top:.5rem;}
+  .error{color:#d00;}
+  .success{color:#0a0;}
+</style>
+</head>
+<body>
+
+<h2>Introduce el código</h2>
+
+<form id="codeForm" autocomplete="off">
+  <label for="code">Código (5 caracteres):</label>
+  <input id="code" name="code" maxlength="5" placeholder="ABCDE" required>
+  <span id="msg" aria-live="polite"></span>
+
+  <!-- Imagen que funciona como botón -->
+  <button type="button" id="validateBtn" aria-label="Validar código">
+    <img src="https://i.imgur.com/9T1kz1K.png" alt="Validar">
+  </button>
+</form>
+
+<script>
+
+</script>
+
+</body>
 </html>

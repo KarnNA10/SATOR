@@ -1,0 +1,130 @@
+html{cursor: url(img/handup1.png), auto;}
+
+  body{font-family:Arial,sans-serif;margin:2rem;}
+  label{display:block;margin-bottom:.4rem;}
+  input{font-size:1rem;padding:.4rem;width:200px;}
+  button{background:none;border:none;padding:0;cursor: url(img/llave.png), auto;}
+  button img{width:120px;height:auto;}
+  #msg{font-size:.9rem;margin-top:.5rem;}
+  .error{color:#d00;}
+  .success{color:#0a0;}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e4ad49, #f4e6ca, #d99b36);
+    font-family: Arial, sans-serif;
+}
+
+.contenedor {
+    width: 94%;
+    min-height: 510px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 45px;
+    gap: 40px;
+}
+
+.imagen {
+    width: 35%;
+    height: 415px;
+    background: #30418b;
+    overflow: hidden;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 45px;
+}
+
+.casillas {
+	display: flex;
+	gap: 35px;
+	flex-direction: column;
+	align-items: center;
+}
+
+.casillas input {
+    width: 30vw;
+    height: 64px;
+    border: 5px solid #555;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    outline: none;
+}
+
+.casillas input:focus {
+    border-color: #30418b;
+}
+
+/* Imagen roja que funciona como botón */
+
+.boton-imagen {
+    width: 115px;
+    height: 123px;
+    background: #a00000;
+    cursor: url(img/llave.png), auto;
+    border: none;
+    padding: 0;
+}
+
+.boton-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* .boton-imagen:hover {
+    opacity: 0.85;
+} */
+
+/* .boton-imagen:active {
+    transform: scale(0.96);
+} */
+
+#mensaje {
+    margin: -25px 0 0;
+    font-size: 15px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .contenedor {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .imagen {
+        width: 80%;
+        height: 230px;
+    }
+
+    .casillas {
+        gap: 10px;
+    }
+
+    .casillas input {
+        width: 48px;
+        height: 52px;
+        font-size: 22px;
+    }
+}
