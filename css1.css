@@ -81,9 +81,9 @@ body {
 /* Imagen roja que funciona como botón */
 
 .boton-imagen {
-    width: 115px;
-    height: 123px;
-    background: #a00000;
+    width: auto;
+    height: 40vh;
+    /* background: #a00000; */
     cursor: url(img/llave.png), auto;
     border: none;
     padding: 0;
